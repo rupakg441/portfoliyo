@@ -1,22 +1,24 @@
-import React, {useContext} from "react";
+import React, { useContext, useState } from "react";
 import "./StartupProjects.scss";
-import {bigProjects} from "../../portfolio";
-import {Fade} from "react-reveal";
+import { bigProjects } from "../../portfolio";
+import { Fade } from "react-reveal";
 import StyleContext from "../../contexts/StyleContext";
 
 export default function StartupProject() {
-  function openUrlInNewTab(url) {
-    if (!url) {
-      return;
-    }
-    var win = window.open(url, "_blank");
-    win.focus();
-  }
-
-  const {isDark} = useContext(StyleContext);
+  const [filter, setFilter] = useState("All");
+  const { isDark } = useContext(StyleContext);
   if (!bigProjects.display) {
     return null;
   }
+  const technologies = [
+    "All",
+    ...new Set(
+      bigProjects.projects.flatMap((project) => project.technologies || [])
+    ),
+  ];
+  const projects = bigProjects.projects.filter(
+    (project) => filter === "All" || project.technologies.includes(filter)
+  );
   return (
     <Fade bottom duration={1000} distance="20px">
       <div className="main" id="projects">
@@ -31,9 +33,27 @@ export default function StartupProject() {
           >
             {bigProjects.subtitle}
           </p>
+          <div
+            className="project-filters"
+            aria-label="Filter projects by technology"
+          >
+            {technologies.map((technology) => (
+              <button
+                key={technology}
+                className={
+                  filter === technology
+                    ? "project-filter active"
+                    : "project-filter"
+                }
+                onClick={() => setFilter(technology)}
+              >
+                {technology}
+              </button>
+            ))}
+          </div>
 
           <div className="projects-container">
-            {bigProjects.projects.map((project, i) => {
+            {projects.map((project, i) => {
               return (
                 <div
                   key={i}
@@ -65,23 +85,31 @@ export default function StartupProject() {
                     >
                       {project.projectDesc}
                     </p>
-                    {project.footerLink ? (
-                      <div className="project-card-footer">
-                        {project.footerLink.map((link, i) => {
-                          return (
-                            <span
-                              key={i}
-                              className={
-                                isDark ? "dark-mode project-tag" : "project-tag"
-                              }
-                              onClick={() => openUrlInNewTab(link.url)}
-                            >
-                              {link.name}
-                            </span>
-                          );
-                        })}
-                      </div>
-                    ) : null}
+                    <p
+                      className={
+                        isDark
+                          ? "dark-mode project-responsibility"
+                          : "project-responsibility"
+                      }
+                    >
+                      <strong>My responsibilities:</strong>{" "}
+                      {project.responsibilities}
+                    </p>
+                    <div
+                      className="project-card-footer"
+                      aria-label="Technology stack"
+                    >
+                      {project.technologies.map((technology) => (
+                        <span
+                          key={technology}
+                          className={
+                            isDark ? "dark-mode project-tag" : "project-tag"
+                          }
+                        >
+                          {technology}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               );

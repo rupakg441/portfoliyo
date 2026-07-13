@@ -1,4 +1,4 @@
-import React, {useContext} from "react";
+import React, { useContext } from "react";
 import Headroom from "react-headroom";
 import "./Header.scss";
 import ToggleSwitch from "../ToggleSwitch/ToggleSwitch";
@@ -11,11 +11,11 @@ import {
   blogSection,
   talkSection,
   achievementSection,
-  resumeSection
+  resumeSection,
 } from "../../portfolio";
 
 function Header() {
-  const {isDark} = useContext(StyleContext);
+  const { isDark } = useContext(StyleContext);
   const viewExperience = workExperiences.display;
   const viewOpenSource = openSource.display;
   const viewSkills = skillsSection.display;
@@ -36,7 +36,7 @@ function Header() {
         <label
           className="menu-icon"
           htmlFor="menu-btn"
-          style={{color: "white"}}
+          style={{ color: "white" }}
         >
           <span className={isDark ? "navicon navicon-dark" : "navicon"}></span>
         </label>
@@ -56,9 +56,9 @@ function Header() {
               <a href="#projects">Projects</a>
             </li>
           )}
-          {/* {viewAchievement && (
+          {viewAchievement && (
             <li>
-              <a href="#achievements">Achievements</a>
+              <a href="#achievements">Impact</a>
             </li>
           )}
           {viewBlog && (
@@ -70,7 +70,8 @@ function Header() {
             <li>
               <a href="#talks">Talks</a>
             </li>
-          )} */}
+          )}{" "}
+          */}
           {viewResume && (
             <li>
               <a href="#resume">Resume</a>

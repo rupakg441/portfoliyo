@@ -64,6 +64,35 @@
   gap: 1rem 1rem;
 }
 
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+
+.project-filter {
+  border: 1px solid $lightBorder1;
+  border-radius: 999px;
+  background: transparent;
+  color: $cardSubtitle;
+  cursor: pointer;
+  padding: 0.45rem 0.8rem;
+}
+
+.project-filter.active,
+.project-filter:hover {
+  background: $buttonColor;
+  border-color: $buttonColor;
+  color: $lightBackground2;
+}
+
+.project-responsibility {
+  color: $cardSubtitle;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
 .project-card-footer span.project-tag {
   background: $buttonColor;
   color: $lightBackground3;
