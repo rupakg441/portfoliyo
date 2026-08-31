@@ -85,6 +85,25 @@ export default function StartupProject() {
                     >
                       {project.projectDesc}
                     </p>
+                    {project.client ? (
+                      <p
+                        className={
+                          isDark ? "dark-mode project-client" : "project-client"
+                        }
+                      >
+                        <strong>Client:</strong> {project.client}
+                      </p>
+                    ) : null}
+                    {project.modules ? (
+                      <div className="project-modules">
+                        <strong>Core modules:</strong>
+                        <ul>
+                          {project.modules.map((module) => (
+                            <li key={module}>{module}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
                     <p
                       className={
                         isDark
@@ -110,6 +129,16 @@ export default function StartupProject() {
                         </span>
                       ))}
                     </div>
+                    {project.projectUrl ? (
+                      <a
+                        className="project-link"
+                        href={project.projectUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Visit project site
+                      </a>
+                    ) : null}
                   </div>
                 </div>
               );

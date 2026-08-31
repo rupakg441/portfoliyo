@@ -71,7 +71,7 @@ function Header() {
               <a href="#talks">Talks</a>
             </li>
           )}{" "}
-          */}
+        
           {viewResume && (
             <li>
               <a href="#resume">Resume</a>
