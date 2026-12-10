@@ -1,7 +1,6 @@
 import React, { useContext } from "react";
 import Headroom from "react-headroom";
 import "./Header.scss";
-import ToggleSwitch from "../ToggleSwitch/ToggleSwitch";
 import StyleContext from "../../contexts/StyleContext";
 
 function Header() {
@@ -33,7 +32,6 @@ function Header() {
               <a href={`#${id}`}>{label}</a>
             </li>
           ))}
-          <li className="nav-theme"><ToggleSwitch /></li>
           <li><a className="nav-cta" href="#contact">Let's Talk</a></li>
         </ul>
       </header>

@@ -107,7 +107,7 @@ export default function Portfolio() {
             <p className="location">India · Open to International Relocation · Remote</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">View Projects</a>
-              <a className="button button-secondary" href={require("../greeting/Rupak_Giri_Resume.pdf")} download="Rupak_Giri_Resume.pdf">Download Resume</a>
+              <a className="button button-secondary" href={require("../greeting/resume.pdf")} download="resume.pdf">Download Resume</a>
               <a className="text-link" href="#contact">Contact Me <span>↗</span></a>
             </div>
           </div>
@@ -237,7 +237,7 @@ export default function Portfolio() {
 
       <section className="resume-section section-shell" id="resume">
         <div><p>09 / RESUME</p><h2>Want the complete technical background?</h2></div>
-        <div><p>Download Rupak's complete master resume covering full-stack engineering, AI/LLM development, projects, professional experience and technical skills.</p><div className="resume-actions"><a className="button button-primary" href={require("../greeting/Rupak_Giri_Resume.pdf")} download="Rupak_Giri_Resume.pdf">Download Resume</a><a className="button button-secondary" href="https://www.linkedin.com/in/rupak-giri-48a291198" target="_blank" rel="noreferrer">View LinkedIn</a></div></div>
+        <div><p>Download Rupak's complete master resume covering full-stack engineering, AI/LLM development, projects, professional experience and technical skills.</p><div className="resume-actions"><a className="button button-primary" href={require("../greeting/resume.pdf")} download="resume.pdf">Download Resume</a><a className="button button-secondary" href="https://www.linkedin.com/in/rupak-giri-48a291198" target="_blank" rel="noreferrer">View LinkedIn</a></div></div>
       </section>
 
       <section className="contact-section section-shell" id="contact">
